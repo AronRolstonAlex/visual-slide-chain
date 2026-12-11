@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cover",
+    "title": "框架先行 · 课件直嵌",
+    "section": "开场",
+    "minutes": 1,
+    "purpose": "点明三阶段链式方案的核心原则",
+    "talk": ["本演示直接展示图解先行的排版约束", "第三页直接内嵌交互几何课件，无需转码"],
+    "transition": "先看三阶段如何串联"
+  },
+  {
+    "id": "chain-flow",
+    "title": "三阶段链式工作流",
+    "section": "架构",
+    "minutes": 2,
+    "purpose": "用流程图一目了然交代职责划分",
+    "talk": ["Stage 1 负责把复杂描述画成清晰流程图", "Stage 2 承载交互课件与演讲视图", "Stage 3 按需导出原生可编辑 .pptx"],
+    "transition": "下面直接体验内嵌的数学课件"
+  },
+  {
+    "id": "cw-midsegment",
+    "title": "三角形中位线动态探究课件",
+    "section": "互动演示",
+    "minutes": 4,
+    "purpose": "演示 PPT 中无缝操作原生 HTML 课件",
+    "talk": ["直接拖动顶点 A/B/C，外层不会误触翻页", "需要更大画布时点右上角全屏互动"],
+    "transition": "互动完成后总结各阶段交付物"
+  },
+  {
+    "id": "summary",
+    "title": "三阶段分工与交付边界",
+    "section": "总结",
+    "minutes": 1,
+    "purpose": "明确各阶段产出形式",
+    "talk": ["HTML 为主舞台保留完整交互", "配套 .pptx 保留常规编辑与课件入口"],
+    "transition": "感谢聆听"
+  }
+]

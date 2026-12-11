@@ -1,0 +1,58 @@
+<section class="slide accent hero" data-animate="hero" data-slide-id="cover">
+  <div class="canvas-card">
+    <div class="kicker">VISUAL SLIDE CHAIN · DEMO</div>
+    <h1 class="h-xl" data-anim>框架先行 · 课件直嵌</h1>
+    <p class="lead" data-anim>Stage 1 压缩冗余小字 · Stage 2 舞台直连互动课件 · Stage 3 原生可编辑 .pptx</p>
+  </div>
+</section>
+
+<section class="slide" data-animate="cascade" data-slide-id="chain-flow">
+  <div class="canvas-card">
+    <h2 class="h-lg" data-anim>三阶段链式工作流（结构图替代文字墙）</h2>
+    <figure class="vsc-figure" data-anim>
+      <pre class="mermaid" aria-label="Three-stage visual slide chain workflow">
+flowchart LR
+  S1["Stage 1: visual-explainer<br/>去小字 · 提炼框架图"] --> S2["Stage 2: guizang 舞台<br/>瑞士/杂志双风格 + 课件直嵌"]
+  S2 --> CW["互动课件<br/>iframe 原生运行不转码"]
+  S2 --> S3["Stage 3: pptx 导出<br/>DrawingML + 课件直连卡"]
+      </pre>
+      <figcaption>核心约束：能进图框的信息不写段落；已有互动课件直接内嵌，不强行转成 PPT。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide courseware-embed" data-slide-id="cw-midsegment" data-courseware="./courseware/triangle-midsegment.html">
+  <h2>三角形中位线定理 · 动态探究课件</h2>
+</section>
+
+<section class="slide" data-animate="cascade" data-slide-id="summary">
+  <div class="canvas-card">
+    <h2 class="h-lg" data-anim>三阶段分工与交付边界</h2>
+    <table data-anim style="width:100%; border-collapse:collapse; font-size:clamp(15px,1.2vw,19px);">
+      <thead>
+        <tr>
+          <th style="text-align:left; padding:12px; border-bottom:2px solid var(--accent);">阶段</th>
+          <th style="text-align:left; padding:12px; border-bottom:2px solid var(--accent);">来源核心</th>
+          <th style="text-align:left; padding:12px; border-bottom:2px solid var(--accent);">交付产物</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px; border-bottom:1px solid var(--line);">Stage 1</td>
+          <td style="padding:12px; border-bottom:1px solid var(--line);">visual-explainer</td>
+          <td style="padding:12px; border-bottom:1px solid var(--line);">高可读 SVG 图解与紧凑骨架</td>
+        </tr>
+        <tr>
+          <td style="padding:12px; border-bottom:1px solid var(--line);">Stage 2</td>
+          <td style="padding:12px; border-bottom:1px solid var(--line);">guizang-ppt-skill</td>
+          <td style="padding:12px; border-bottom:1px solid var(--line);">双风格 HTML 舞台 + 互动课件直嵌</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;">Stage 3</td>
+          <td style="padding:12px;">ppt-master 路线</td>
+          <td style="padding:12px;">可编辑 .pptx + 课件跳转卡片</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

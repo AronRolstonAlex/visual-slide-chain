@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三角形中位线 · 动态几何交互课件</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, "Noto Sans SC", sans-serif;
+    background: #f8fafc; color: #0f172a;
+    display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 18px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+  }
+  header h1 { font-size: 16px; margin: 0; }
+  .metrics { display: flex; gap: 16px; font-size: 14px; font-weight: 600; color: #1d4ed8; }
+  .controls { display: flex; gap: 8px; }
+  button {
+    padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px;
+    background: #fff; cursor: pointer; font-size: 13px;
+  }
+  button:hover { border-color: #2563eb; color: #2563eb; }
+  canvas { flex: 1; width: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+</style>
+</head>
+<body>
+<header>
+  <h1>拖动顶点 A / B / C · 观察中位线 DE 与底边 BC</h1>
+  <div class="metrics" id="metrics"></div>
+  <div class="controls">
+    <button id="toggle-aux" type="button">显示平行辅助线</button>
+    <button id="reset-btn" type="button">重置三角形</button>
+  </div>
+</header>
+<canvas id="stage"></canvas>
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const metricsEl = document.getElementById('metrics');
+let showAux = true;
+let dragIdx = -1;
+
+let pts = [
+  { x: 0.45, y: 0.22, label: 'A' },
+  { x: 0.24, y: 0.78, label: 'B' },
+  { x: 0.78, y: 0.74, label: 'C' },
+];
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+function toPx(p) {
+  return { x: p.x * canvas.clientWidth, y: p.y * canvas.clientHeight, label: p.label };
+}
+
+function draw() {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  ctx.clearRect(0, 0, W, H);
+  // Subtle grid
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  const [A, B, C] = pts.map(toPx);
+  const D = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2, label: 'D' };
+  const E = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2, label: 'E' };
+
+  // Triangle
+  ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath();
+  ctx.fillStyle = 'rgba(37,99,235,0.06)'; ctx.fill();
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  // Midsegment DE
+  ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(E.x, E.y);
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3.2; ctx.stroke();
+
+  if (showAux) {
+    const F = { x: 2 * E.x - D.x, y: 2 * E.y - D.y };
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.moveTo(E.x, E.y); ctx.lineTo(F.x, F.y); ctx.lineTo(C.x, C.y);
+    ctx.strokeStyle = '#059669'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Vertices & Midpoints
+  for (const [p, col, r] of [[A,'#2563eb',8],[B,'#2563eb',8],[C,'#2563eb',8],[D,'#dc2626',6],[E,'#dc2626',6]]) {
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = col; ctx.fill();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(p.label, p.x + 11, p.y - 8);
+  }
+
+  const de = Math.hypot(E.x - D.x, E.y - D.y);
+  const bc = Math.hypot(C.x - B.x, C.y - B.y);
+  metricsEl.textContent = `DE = ${(de / 20).toFixed(2)}  |  BC = ${(bc / 20).toFixed(2)}  |  DE / BC = ${(de / bc).toFixed(2)}`;
+}
+
+canvas.addEventListener('pointerdown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const px = e.clientX - rect.left, py = e.clientY - rect.top;
+  dragIdx = pts.findIndex(p => Math.hypot(p.x * canvas.clientWidth - px, p.y * canvas.clientHeight - py) < 22);
+  if (dragIdx >= 0) canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (dragIdx < 0) return;
+  const rect = canvas.getBoundingClientRect();
+  pts[dragIdx].x = Math.max(0.06, Math.min(0.94, (e.clientX - rect.left) / canvas.clientWidth));
+  pts[dragIdx].y = Math.max(0.08, Math.min(0.92, (e.clientY - rect.top) / canvas.clientHeight));
+  draw();
+});
+canvas.addEventListener('pointerup', () => { dragIdx = -1; });
+document.getElementById('toggle-aux').onclick = () => { showAux = !showAux; draw(); };
+document.getElementById('reset-btn').onclick = () => {
+  pts = [{ x: 0.45, y: 0.22, label: 'A' }, { x: 0.24, y: 0.78, label: 'B' }, { x: 0.78, y: 0.74, label: 'C' }];
+  draw();
+};
+window.addEventListener('resize', resize);
+resize();
+</script>
+</body>
+</html>
