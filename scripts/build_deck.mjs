@@ -24,7 +24,7 @@ function parseArgs(argv) {
     notes: "",
     out: "",
     inlineCourseware: false,
-    strict: false,
+    strict: true,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -36,6 +36,7 @@ function parseArgs(argv) {
     else if (a === "--out") opts.out = argv[++i];
     else if (a === "--inline-courseware") opts.inlineCourseware = true;
     else if (a === "--strict") opts.strict = true;
+    else if (a === "--no-strict") opts.strict = false;
   }
   return opts;
 }
