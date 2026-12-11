@@ -2,9 +2,8 @@
 name: visual-slide-chain
 description: "Chained presentation builder fusing visual-explainer (Stage 1 figure-first diagrams, zero small-text bloat), guizang-ppt-skill (Stage 2 Magazine/Swiss HTML stage with direct interactive HTML courseware iframe embedding without PPT conversion), and native editable .pptx export (Stage 3). Triggers on chained PPT, 链式PPT, 内嵌课件PPT, 互动课件演示, visual-slide-chain, or requests to turn topics/diagrams/courseware into a visual-first deck."
 license: AGPL-3.0
-metadata:
-  author: AronRolstonAlex
-  version: "1.0.0"
+author: AronRolstonAlex
+version: "1.0.0"
 ---
 
 # Visual Slide Chain
